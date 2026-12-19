@@ -541,6 +541,31 @@
   .grad-6 { background: linear-gradient(135deg, #ffecd2, #fcb69f); }
   .grad-7 { background: linear-gradient(135deg, #96fbc4, #f9f586); }
 
+  .gallery-entry-btn {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--accent);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+  }
+  .gallery-entry-btn:hover {
+    border-color: var(--accent);
+    background: rgba(58,120,212,0.06);
+    box-shadow: 0 2px 8px rgba(58,120,212,0.12);
+  }
+  .gallery-entry-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+
   @media (max-width: 600px) {
     .main { padding: 32px 16px; }
     .site-header { padding: 16px 20px; }
@@ -563,6 +588,13 @@
     </svg>
     <span class="search-status" id="searchStatus"></span>
   </div>
+  <a class="gallery-entry-btn" id="galleryEntryBtn" href="user.html?user=franruhika&mode=gallery">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+      <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+    </svg>
+    纯看图模式
+  </a>
 </header>
 <div class="search-results" id="searchResults"></div>
 
@@ -1001,6 +1033,15 @@ function render() {
 }
 
 render();
+
+// 更新纯看图模式入口默认跳转至第一位用户
+const firstOrderedUser = getAllUsersOrdered()[0];
+if (firstOrderedUser) {
+  const entryBtn = document.getElementById('galleryEntryBtn');
+  if (entryBtn) {
+    entryBtn.href = `user.html?user=${encodeURIComponent(firstOrderedUser.screenName)}&mode=gallery`;
+  }
+}
 
 // 页面渲染完成后，后台静默加载所有 JSON
 setTimeout(startBackgroundLoad, 500);

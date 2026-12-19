@@ -25,7 +25,7 @@
     --red: #d93025;
     --green: #1a8a5a;
     --orange: #e07b20;
-    --sidebar-w: 220px;
+    --sidebar-w: 250px;
     --header-h: 60px;
   }
 
@@ -223,6 +223,7 @@
     width: 100%;
     display: flex;
     justify-content: center;
+    padding-left: var(--sidebar-w);
     min-width: 0;
   }
 
@@ -613,6 +614,362 @@
   }
   .modal-close:hover { background: rgba(255,255,255,0.2); }
 
+  .modal-nav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    background: rgba(255,255,255,0.12);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+    z-index: 1001;
+    user-select: none;
+  }
+  .modal-nav:hover { background: rgba(255,255,255,0.28); }
+  .modal-nav.prev { left: 20px; }
+  .modal-nav.next { right: 20px; }
+  .modal.has-nav .modal-nav { display: flex; }
+
+  .modal-caption {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.6);
+    color: rgba(255,255,255,0.92);
+    padding: 5px 14px;
+    border-radius: 16px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    z-index: 1001;
+    backdrop-filter: blur(6px);
+    white-space: nowrap;
+  }
+  .modal.has-nav .modal-caption { display: flex; }
+
+  /* ── MODE SWITCH (HEADER TOP-RIGHT) ── */
+  .header-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .mode-switch {
+    display: inline-flex;
+    background: rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .mode-switch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+    white-space: nowrap;
+  }
+  .mode-switch-btn:hover { color: var(--text); }
+  .mode-switch-btn.active {
+    background: #ffffff;
+    color: var(--accent);
+    font-weight: 700;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  }
+  .mode-switch-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+  /* ── GALLERY MODE ── */
+  body.gallery-mode .feed { display: none; }
+
+  .gallery-feed {
+    display: none;
+    width: 100%;
+    max-width: 1480px;
+    padding: 24px 32px 80px;
+    min-width: 0;
+  }
+  body.gallery-mode .gallery-feed { display: block; }
+
+  .gallery-month {
+    margin-bottom: 36px;
+  }
+
+  .gallery-month-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .gallery-month-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .gallery-month-count {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  @media (max-width: 1360px) {
+    .gallery-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+  }
+  @media (max-width: 1080px) {
+    .gallery-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+  }
+
+  .gallery-tile {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  }
+  .gallery-tile:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    border-color: var(--accent);
+  }
+  .gallery-tile img,
+  .gallery-tile video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.2s;
+  }
+  .gallery-tile:hover img {
+    transform: scale(1.03);
+  }
+
+  .gallery-play-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.22);
+    pointer-events: none;
+    transition: background 0.15s;
+  }
+  .gallery-tile:hover .gallery-play-overlay {
+    background: rgba(0,0,0,0.34);
+  }
+  .gallery-play-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.55);
+    border: 2px solid rgba(255,255,255,0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+    transition: transform 0.15s;
+  }
+  .gallery-tile:hover .gallery-play-icon {
+    transform: scale(1.08);
+  }
+  .gallery-play-icon svg {
+    width: 18px;
+    height: 18px;
+    fill: #ffffff;
+    margin-left: 2px;
+  }
+
+  .gallery-type-badge {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(0,0,0,0.65);
+    color: #ffffff;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    pointer-events: none;
+  }
+
+  /* ── SIDEBAR USER SWITCHER (GALLERY MODE) ── */
+  #sidebarUsers { display: none; }
+  body.gallery-mode #sidebarTree { display: none; }
+  body.gallery-mode #sidebarUsers { display: block; }
+
+  .sidebar-user-search-wrap {
+    padding: 0 12px 12px;
+  }
+  .sidebar-user-search {
+    width: 100%;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #fff;
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 12px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .sidebar-user-search:focus {
+    border-color: var(--accent);
+  }
+
+  .user-cat-l1 {
+    border-bottom: 1px solid var(--border);
+  }
+  .user-cat-btn {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--text);
+    cursor: pointer;
+    padding: 8px 14px;
+    font-family: inherit;
+    text-align: left;
+    gap: 6px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .user-cat-btn:hover { background: var(--surface2); color: var(--accent); }
+  .user-cat-btn.l1-btn { font-size: 13px; font-weight: 700; }
+  .user-cat-btn.l2-btn { padding-left: 24px; font-size: 12px; font-weight: 500; color: var(--text-muted); }
+
+  .user-cat-arrow {
+    font-size: 9px;
+    transition: transform 0.2s;
+    opacity: 0.55;
+    flex-shrink: 0;
+  }
+  .user-cat-btn[aria-expanded="true"] .user-cat-arrow {
+    transform: rotate(90deg);
+  }
+  .user-cat-count {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+  .user-cat-children { display: none; }
+  .user-cat-children.open { display: block; }
+
+  .sidebar-user-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 6px 12px 6px 32px;
+    background: none;
+    border: none;
+    border-left: 3px solid transparent;
+    cursor: pointer;
+    text-align: left;
+    color: var(--text);
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .sidebar-user-item.level-1-direct {
+    padding-left: 22px;
+  }
+  .sidebar-user-item:hover { background: var(--surface2); }
+  .sidebar-user-item.active {
+    background: rgba(58,120,212,0.12);
+    border-left-color: var(--accent);
+  }
+  .sidebar-user-avatar {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    position: relative;
+  }
+  .sidebar-user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .sidebar-user-avatar .av-mini-fb {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.92);
+  }
+  .sidebar-user-meta {
+    min-width: 0;
+    flex: 1;
+  }
+  .sidebar-user-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sidebar-user-item.active .sidebar-user-name {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .sidebar-user-handle {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   /* Empty state */
   .empty-state {
     text-align: center;
@@ -628,8 +985,16 @@
     .sidebar.collapsed { left: calc(-1 * var(--sidebar-w)); }
     .sidebar.mobile-open { left: 0; }
     .sidebar-collapse-btn { display: none; }
+    .feed-wrapper { padding-left: 0 !important; }
     .feed { max-width: 100%; padding: 20px 0 80px; }
     .sidebar-toggle { display: flex !important; }
+    .gallery-feed { padding: 16px 12px 60px; }
+    .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .mode-switch-btn span.mode-label-full { display: none; }
+    .mode-switch-btn span.mode-label-short { display: inline; }
+  }
+  @media (min-width: 769px) {
+    .mode-switch-btn span.mode-label-short { display: none; }
   }
 
   .sidebar-toggle {
@@ -643,7 +1008,6 @@
     border-radius: 8px;
     color: var(--text-muted);
     cursor: pointer;
-    margin-left: auto;
   }
 </style>
 </head>
@@ -664,18 +1028,39 @@
     归档首页
   </a>
   <div class="header-user" id="headerUser"></div>
-  <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
-    </svg>
-  </button>
+  <div class="header-right">
+    <div class="mode-switch" id="modeSwitch" role="group" aria-label="浏览模式切换">
+      <button type="button" class="mode-switch-btn active" id="btnModeTweet" onclick="setViewMode(false)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
+          <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+        </svg>
+        <span class="mode-label-full">推文模式</span>
+        <span class="mode-label-short">推文</span>
+      </button>
+      <button type="button" class="mode-switch-btn" id="btnModeGallery" onclick="setViewMode(true)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+        </svg>
+        <span class="mode-label-full">纯看图模式</span>
+        <span class="mode-label-short">看图</span>
+      </button>
+    </div>
+    <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+  </div>
 </header>
 
 <!-- Layout -->
 <div class="layout">
   <aside class="sidebar" id="sidebar">
-    <div class="sidebar-title">时间线导航</div>
+    <div class="sidebar-title" id="sidebarTitle">时间线导航</div>
     <div id="sidebarTree"></div>
+    <div id="sidebarUsers"></div>
   </aside>
   <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" title="收起侧边栏">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -684,13 +1069,17 @@
   </button>
   <div class="feed-wrapper">
     <main class="feed" id="feed"></main>
+    <main class="gallery-feed" id="galleryFeed"></main>
   </div>
 </div>
 
 <!-- Modal -->
 <div class="modal" id="modal">
-  <button class="modal-close" id="modalCloseBtn">✕</button>
+  <button class="modal-close" id="modalCloseBtn" title="关闭 (ESC)">✕</button>
+  <button class="modal-nav prev" id="modalPrevBtn" title="上一张 (←)">‹</button>
+  <button class="modal-nav next" id="modalNextBtn" title="下一张 (→)">›</button>
   <div id="modalContent"></div>
+  <div class="modal-caption" id="modalCaption"></div>
 </div>
 
 <script src="userData.js"></script>
@@ -698,6 +1087,7 @@
 const API_BASE = 'https://e.flan.uno';
 const AVATAR_BASE = 'https://r4.flan.uno/images';
 const MEDIA_BASE = 'https://r3.flan.uno';
+const THUMB_BASE = 'https://r3.flan.uno/thumb';
 
 const AVATAR_GRADS = ['grad-0','grad-1','grad-2','grad-3','grad-4','grad-5','grad-6','grad-7'];
 
@@ -790,6 +1180,16 @@ function buildMediaUrl(tweet, mediaIdx) {
   const date = compactDate(tweet.created_at);
   const ext = getMediaExt(m);
   return `${MEDIA_BASE}/${sn}_${id}_${type}_${num}_${date}.${ext}`;
+}
+
+function buildThumbUrl(tweet, mediaIdx) {
+  const m = tweet.media[mediaIdx];
+  const sn = tweet.screen_name;
+  const id = tweet.id;
+  const type = m.type;
+  const num = mediaIdx + 1;
+  const date = compactDate(tweet.created_at);
+  return `${THUMB_BASE}/${sn}_${id}_${type}_${num}_${date}.webp`;
 }
 
 // ── Text Processing ──────────────────────────────────────
@@ -918,18 +1318,31 @@ function makeVideoThumbnail(videoUrl) {
 
 // ── Modal ─────────────────────────────────────────────────
 
-function openImageModal(src) {
+let galleryMediaItems = [];
+let currentModalIndex = -1;
+
+function openImageModal(src, fromGallery = false) {
+  const modal = document.getElementById('modal');
+  if (!fromGallery) {
+    currentModalIndex = -1;
+    modal.classList.remove('has-nav');
+  }
   const mc = document.getElementById('modalContent');
   mc.innerHTML = '';
   const img = document.createElement('img');
   img.className = 'modal-media';
   img.src = src;
   mc.appendChild(img);
-  document.getElementById('modal').classList.add('open');
+  modal.classList.add('open');
   document.body.style.overflow = 'hidden';
 }
 
-function openVideoModal(src) {
+function openVideoModal(src, isGif = false, fromGallery = false) {
+  const modal = document.getElementById('modal');
+  if (!fromGallery) {
+    currentModalIndex = -1;
+    modal.classList.remove('has-nav');
+  }
   const mc = document.getElementById('modalContent');
   mc.innerHTML = '';
   const video = document.createElement('video');
@@ -937,14 +1350,39 @@ function openVideoModal(src) {
   video.src = src;
   video.controls = true;
   video.autoplay = true;
+  if (isGif) video.loop = true;
   mc.appendChild(video);
-  document.getElementById('modal').classList.add('open');
+  modal.classList.add('open');
   document.body.style.overflow = 'hidden';
+}
+
+function openGalleryModal(idx) {
+  if (idx < 0 || idx >= galleryMediaItems.length) return;
+  currentModalIndex = idx;
+  const item = galleryMediaItems[idx];
+  const modal = document.getElementById('modal');
+  modal.classList.toggle('has-nav', galleryMediaItems.length > 0);
+  const caption = document.getElementById('modalCaption');
+  caption.textContent = `${item.dateLabel} · ${idx + 1} / ${galleryMediaItems.length}`;
+
+  if (item.isVideo) {
+    openVideoModal(item.fullUrl, item.type === 'animated_gif', true);
+  } else {
+    openImageModal(item.fullUrl, true);
+  }
+}
+
+function stepGalleryModal(delta) {
+  if (currentModalIndex < 0 || galleryMediaItems.length === 0) return;
+  const next = (currentModalIndex + delta + galleryMediaItems.length) % galleryMediaItems.length;
+  openGalleryModal(next);
 }
 
 function closeModal() {
   const modal = document.getElementById('modal');
   modal.classList.remove('open');
+  modal.classList.remove('has-nav');
+  currentModalIndex = -1;
   document.body.style.overflow = '';
   const vid = modal.querySelector('video');
   if (vid) { vid.pause(); vid.src = ''; }
@@ -956,6 +1394,21 @@ document.getElementById('modal').addEventListener('click', function(e) {
   if (e.target === this) closeModal();
 });
 document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+document.getElementById('modalPrevBtn').addEventListener('click', (e) => {
+  e.stopPropagation();
+  stepGalleryModal(-1);
+});
+document.getElementById('modalNextBtn').addEventListener('click', (e) => {
+  e.stopPropagation();
+  stepGalleryModal(1);
+});
+document.addEventListener('keydown', (e) => {
+  const modal = document.getElementById('modal');
+  if (!modal.classList.contains('open')) return;
+  if (e.key === 'Escape') closeModal();
+  else if (e.key === 'ArrowLeft') stepGalleryModal(-1);
+  else if (e.key === 'ArrowRight') stepGalleryModal(1);
+});
 
 // ── Tweet Rendering ───────────────────────────────────────
 
@@ -1236,6 +1689,7 @@ function buildSidebar(tweets) {
   });
 
   const container = document.getElementById('sidebarTree');
+  container.innerHTML = '';
 
   const years = Object.keys(tree).filter(k => k !== '_last').sort((a, b) => b - a);
 
@@ -1368,6 +1822,7 @@ function scrollToTweet(idx) {
     collapsed = !collapsed;
     sidebar.classList.toggle('collapsed', collapsed);
     btn.classList.toggle('collapsed', collapsed);
+    document.body.classList.toggle('sidebar-is-collapsed', collapsed);
     btn.title = collapsed ? '展开侧边栏' : '收起侧边栏';
   });
 })();
@@ -1394,6 +1849,7 @@ document.addEventListener('click', (e) => {
 
 function renderHeader(screenName, tweets) {
   const headerUser = document.getElementById('headerUser');
+  headerUser.innerHTML = '';
 
   // Use the name from the most recent tweet
   const recentName = tweets.length > 0 ? tweets[0].name : screenName;
@@ -1412,14 +1868,453 @@ function renderHeader(screenName, tweets) {
 
   const countEl = document.createElement('div');
   countEl.className = 'header-count';
-  countEl.textContent = `${tweets.length} tweets · @${screenName}`;
+  const mediaTotal = tweets.reduce((sum, t) => sum + ((t.media && t.media.length) || 0), 0);
+  countEl.textContent = isGalleryMode
+    ? `${mediaTotal} media · @${screenName}`
+    : `${tweets.length} tweets · @${screenName}`;
 
   headerUser.appendChild(avatarDiv);
   headerUser.appendChild(nameEl);
   headerUser.appendChild(countEl);
 
-  document.title = `${recentName} - 推文归档`;
+  document.title = `${recentName} - ${isGalleryMode ? '纯看图模式' : '推文归档'}`;
 }
+
+// ── Gallery Mode & Sidebar User Switcher ──────────────────
+
+let allTweetsCache = [];
+let currentScreenName = '';
+let currentUserTweets = [];
+let currentLoadedCount = 0;
+let isGalleryMode = false;
+let galleryRenderedFor = null;
+let sidebarUsersBuilt = false;
+
+function buildSidebarUsers() {
+  if (sidebarUsersBuilt) return;
+  sidebarUsersBuilt = true;
+
+  const container = document.getElementById('sidebarUsers');
+  container.innerHTML = '';
+
+  if (typeof userCategories === 'undefined') {
+    container.innerHTML = '<div class="empty-state" style="padding:24px 12px;">未加载分类数据</div>';
+    return;
+  }
+
+  // 快捷筛选框
+  const searchWrap = document.createElement('div');
+  searchWrap.className = 'sidebar-user-search-wrap';
+  const searchInput = document.createElement('input');
+  searchInput.type = 'text';
+  searchInput.className = 'sidebar-user-search';
+  searchInput.placeholder = '筛选用户…';
+  searchInput.autocomplete = 'off';
+  searchWrap.appendChild(searchInput);
+  container.appendChild(searchWrap);
+
+  const treeWrap = document.createElement('div');
+  treeWrap.id = 'sidebarUsersTree';
+  container.appendChild(treeWrap);
+
+  function createUserItem(u, isDirectL1) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sidebar-user-item' + (isDirectL1 ? ' level-1-direct' : '');
+    btn.dataset.screenName = u.screenName;
+    btn.dataset.searchText = `${u.name || ''} ${u.screenName || ''}`.toLowerCase();
+
+    const avWrap = document.createElement('div');
+    avWrap.className = 'sidebar-user-avatar';
+    const img = document.createElement('img');
+    img.alt = u.name || u.screenName;
+    img.loading = 'lazy';
+    img.src = `${AVATAR_BASE}/${u.screenName}.jpg`;
+    const fb = document.createElement('div');
+    fb.className = `av-mini-fb ${AVATAR_GRADS[hashStr(u.screenName) % AVATAR_GRADS.length]}`;
+    fb.textContent = getInitial(u.name || u.screenName);
+    img.onerror = () => { img.style.display = 'none'; fb.style.display = 'flex'; };
+    avWrap.appendChild(img);
+    avWrap.appendChild(fb);
+
+    const meta = document.createElement('div');
+    meta.className = 'sidebar-user-meta';
+    meta.innerHTML = `<div class="sidebar-user-name">${escHtml(u.name || u.screenName)}</div>
+      <div class="sidebar-user-handle">@${escHtml(u.screenName)}</div>`;
+
+    btn.appendChild(avWrap);
+    btn.appendChild(meta);
+
+    btn.addEventListener('click', () => {
+      switchUser(u.screenName, true);
+      // 移动端点击切换后自动收起侧边栏
+      document.getElementById('sidebar').classList.remove('mobile-open');
+    });
+
+    return btn;
+  }
+
+  for (const [l1Name, l1Val] of Object.entries(userCategories)) {
+    const l1Div = document.createElement('div');
+    l1Div.className = 'user-cat-l1';
+
+    const isArrayL1 = Array.isArray(l1Val);
+    const l1Total = isArrayL1
+      ? l1Val.length
+      : Object.values(l1Val).reduce((acc, arr) => acc + arr.length, 0);
+
+    const l1Btn = document.createElement('button');
+    l1Btn.type = 'button';
+    l1Btn.className = 'user-cat-btn l1-btn';
+    l1Btn.setAttribute('aria-expanded', 'false');
+    l1Btn.innerHTML = `<span class="user-cat-arrow">▶</span><span>${escHtml(l1Name)}</span><span class="user-cat-count">${l1Total}</span>`;
+
+    const l1Children = document.createElement('div');
+    l1Children.className = 'user-cat-children';
+
+    l1Btn.addEventListener('click', () => {
+      const expanded = l1Btn.getAttribute('aria-expanded') === 'true';
+      l1Btn.setAttribute('aria-expanded', String(!expanded));
+      l1Children.classList.toggle('open', !expanded);
+    });
+
+    if (isArrayL1) {
+      l1Val.forEach(u => l1Children.appendChild(createUserItem(u, true)));
+    } else {
+      for (const [l2Name, users] of Object.entries(l1Val)) {
+        const l2Div = document.createElement('div');
+        l2Div.className = 'user-cat-l2';
+
+        const l2Btn = document.createElement('button');
+        l2Btn.type = 'button';
+        l2Btn.className = 'user-cat-btn l2-btn';
+        l2Btn.setAttribute('aria-expanded', 'false');
+        l2Btn.innerHTML = `<span class="user-cat-arrow">▶</span><span>${escHtml(l2Name)}</span><span class="user-cat-count">${users.length}</span>`;
+
+        const l2Children = document.createElement('div');
+        l2Children.className = 'user-cat-children';
+
+        l2Btn.addEventListener('click', () => {
+          const expanded = l2Btn.getAttribute('aria-expanded') === 'true';
+          l2Btn.setAttribute('aria-expanded', String(!expanded));
+          l2Children.classList.toggle('open', !expanded);
+        });
+
+        users.forEach(u => l2Children.appendChild(createUserItem(u, false)));
+
+        l2Div.appendChild(l2Btn);
+        l2Div.appendChild(l2Children);
+        l1Children.appendChild(l2Div);
+      }
+    }
+
+    l1Div.appendChild(l1Btn);
+    l1Div.appendChild(l1Children);
+    treeWrap.appendChild(l1Div);
+  }
+
+  // 搜索筛选联动
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.trim().toLowerCase();
+    const l1Groups = treeWrap.querySelectorAll('.user-cat-l1');
+    l1Groups.forEach(l1Div => {
+      const l1Btn = l1Div.querySelector(':scope > .l1-btn');
+      const l1Children = l1Div.querySelector(':scope > .user-cat-children');
+      const l2Groups = l1Children.querySelectorAll(':scope > .user-cat-l2');
+      let l1Matches = 0;
+
+      if (l2Groups.length > 0) {
+        l2Groups.forEach(l2Div => {
+          const l2Btn = l2Div.querySelector(':scope > .l2-btn');
+          const l2Children = l2Div.querySelector(':scope > .user-cat-children');
+          let l2Matches = 0;
+          l2Children.querySelectorAll('.sidebar-user-item').forEach(item => {
+            const match = !q || item.dataset.searchText.includes(q);
+            item.style.display = match ? '' : 'none';
+            if (match) l2Matches++;
+          });
+          l2Div.style.display = l2Matches > 0 ? '' : 'none';
+          if (q && l2Matches > 0) {
+            l2Btn.setAttribute('aria-expanded', 'true');
+            l2Children.classList.add('open');
+          }
+          l1Matches += l2Matches;
+        });
+      } else {
+        l1Children.querySelectorAll('.sidebar-user-item').forEach(item => {
+          const match = !q || item.dataset.searchText.includes(q);
+          item.style.display = match ? '' : 'none';
+          if (match) l1Matches++;
+        });
+      }
+
+      l1Div.style.display = l1Matches > 0 ? '' : 'none';
+      if (q && l1Matches > 0) {
+        l1Btn.setAttribute('aria-expanded', 'true');
+        l1Children.classList.add('open');
+      }
+    });
+
+    if (!q) {
+      syncActiveSidebarUser(currentScreenName, false);
+    }
+  });
+}
+
+function syncActiveSidebarUser(screenName, scrollIntoView = true) {
+  const treeWrap = document.getElementById('sidebarUsersTree');
+  if (!treeWrap) return;
+  let activeEl = null;
+  treeWrap.querySelectorAll('.sidebar-user-item').forEach(item => {
+    const isMatch = item.dataset.screenName === screenName;
+    item.classList.toggle('active', isMatch);
+    if (isMatch) activeEl = item;
+  });
+
+  if (activeEl) {
+    // 自动展开其所属的二级分类与一级分类
+    const l2Div = activeEl.closest('.user-cat-l2');
+    if (l2Div) {
+      const l2Btn = l2Div.querySelector(':scope > .l2-btn');
+      const l2Children = l2Div.querySelector(':scope > .user-cat-children');
+      if (l2Btn) l2Btn.setAttribute('aria-expanded', 'true');
+      if (l2Children) l2Children.classList.add('open');
+    }
+    const l1Div = activeEl.closest('.user-cat-l1');
+    if (l1Div) {
+      const l1Btn = l1Div.querySelector(':scope > .l1-btn');
+      const l1Children = l1Div.querySelector(':scope > .user-cat-children');
+      if (l1Btn) l1Btn.setAttribute('aria-expanded', 'true');
+      if (l1Children) l1Children.classList.add('open');
+    }
+    if (scrollIntoView) {
+      requestAnimationFrame(() => activeEl.scrollIntoView({ block: 'nearest' }));
+    }
+  }
+}
+
+function renderGallery(tweets) {
+  const galleryEl = document.getElementById('galleryFeed');
+  galleryEl.innerHTML = '';
+  galleryMediaItems = [];
+
+  // 按年月分组（tweets 已按时间新→旧排序，仅保留有媒体的月份）
+  const monthMap = new Map(); // key: "2026-12" -> { year, month, items: [] }
+
+  tweets.forEach(tweet => {
+    if (!tweet.media || tweet.media.length === 0) return;
+    const { year, month } = dateKey(tweet.created_at);
+    const key = `${year}-${String(month).padStart(2, '0')}`;
+    if (!monthMap.has(key)) {
+      monthMap.set(key, { year, month, items: [] });
+    }
+    const group = monthMap.get(key);
+    const dateLabel = formatDateStr(tweet.created_at);
+
+    tweet.media.forEach((m, idx) => {
+      const isVideo = m.type === 'video' || m.type === 'animated_gif';
+      const itemData = {
+        thumbUrl: buildThumbUrl(tweet, idx),
+        fullUrl: buildMediaUrl(tweet, idx),
+        type: m.type,
+        isVideo,
+        dateLabel,
+        globalIdx: galleryMediaItems.length
+      };
+      galleryMediaItems.push(itemData);
+      group.items.push(itemData);
+    });
+  });
+
+  if (galleryMediaItems.length === 0) {
+    galleryEl.innerHTML = `<div class="empty-state">没有找到 @${escHtml(currentScreenName)} 的图片或视频</div>`;
+    return;
+  }
+
+  const frag = document.createDocumentFragment();
+
+  for (const group of monthMap.values()) {
+    const section = document.createElement('section');
+    section.className = 'gallery-month';
+
+    const header = document.createElement('div');
+    header.className = 'gallery-month-header';
+    header.innerHTML = `
+      <h2 class="gallery-month-title">${group.year}年${group.month}月</h2>
+      <span class="gallery-month-count">${group.items.length} 张</span>
+    `;
+    section.appendChild(header);
+
+    const grid = document.createElement('div');
+    grid.className = 'gallery-grid';
+
+    group.items.forEach(item => {
+      const tile = document.createElement('div');
+      tile.className = 'gallery-tile' + (item.isVideo ? ' is-motion' : '');
+
+      const img = document.createElement('img');
+      img.alt = item.dateLabel;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.src = item.thumbUrl;
+
+      // 若该用户的缩略图尚未生成上传到 R2，自动回退：图片回退原图，动图/视频回退视频首帧
+      img.onerror = () => {
+        if (img.dataset.fallbackDone) return;
+        img.dataset.fallbackDone = '1';
+        if (item.isVideo) {
+          const vid = document.createElement('video');
+          vid.src = item.fullUrl;
+          vid.preload = 'metadata';
+          vid.muted = true;
+          vid.playsInline = true;
+          vid.addEventListener('loadedmetadata', () => { vid.currentTime = 0.01; });
+          img.replaceWith(vid);
+        } else {
+          img.src = item.fullUrl;
+        }
+      };
+
+      tile.appendChild(img);
+
+      if (item.isVideo) {
+        const badge = document.createElement('span');
+        badge.className = 'gallery-type-badge';
+        badge.textContent = item.type === 'animated_gif' ? 'GIF' : 'VIDEO';
+        tile.appendChild(badge);
+
+        const overlay = document.createElement('div');
+        overlay.className = 'gallery-play-overlay';
+        overlay.innerHTML = `<div class="gallery-play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>`;
+        tile.appendChild(overlay);
+      }
+
+      tile.addEventListener('click', () => openGalleryModal(item.globalIdx));
+      grid.appendChild(tile);
+    });
+
+    section.appendChild(grid);
+    frag.appendChild(section);
+  }
+
+  galleryEl.appendChild(frag);
+}
+
+function setViewMode(galleryMode, updateUrl = true) {
+  isGalleryMode = Boolean(galleryMode);
+  document.body.classList.toggle('gallery-mode', isGalleryMode);
+
+  const btnTweet = document.getElementById('btnModeTweet');
+  const btnGallery = document.getElementById('btnModeGallery');
+  if (btnTweet) btnTweet.classList.toggle('active', !isGalleryMode);
+  if (btnGallery) btnGallery.classList.toggle('active', isGalleryMode);
+
+  const sidebarTitle = document.getElementById('sidebarTitle');
+  if (sidebarTitle) {
+    sidebarTitle.textContent = isGalleryMode ? '切换用户' : '时间线导航';
+  }
+
+  if (isGalleryMode) {
+    buildSidebarUsers();
+    syncActiveSidebarUser(currentScreenName, true);
+    if (galleryRenderedFor !== currentScreenName) {
+      renderGallery(currentUserTweets);
+      galleryRenderedFor = currentScreenName;
+    }
+  }
+
+  if (currentScreenName) {
+    renderHeader(currentScreenName, currentUserTweets);
+  }
+
+  if (updateUrl && currentScreenName) {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      params.set('user', currentScreenName);
+      if (isGalleryMode) params.set('mode', 'gallery');
+      else params.delete('mode');
+      history.replaceState({ user: currentScreenName, mode: isGalleryMode ? 'gallery' : 'tweet' }, '', `?${params.toString()}`);
+    } catch (e) {}
+  }
+}
+
+function getUserTweetsFromCache(screenName) {
+  const hasTco = t => /https:\/\/t\.co\/[A-Za-z0-9]+/.test(t.full_text || '');
+  const deduped = new Map();
+  allTweetsCache.filter(t => t.screen_name === screenName).forEach(t => {
+    if (!deduped.has(t.id)) {
+      deduped.set(t.id, t);
+    } else if (hasTco(t) && !hasTco(deduped.get(t.id))) {
+      deduped.set(t.id, t);
+    }
+  });
+  return Array.from(deduped.values())
+    .sort((a, b) => parseDate(b.created_at) - parseDate(a.created_at));
+}
+
+function renderBatch() {
+  const feed = document.getElementById('feed');
+  const batch = currentUserTweets.slice(currentLoadedCount, currentLoadedCount + BATCH_SIZE);
+  batch.forEach(tweet => feed.appendChild(createTweetEl(tweet)));
+  currentLoadedCount += batch.length;
+}
+
+function switchUser(screenName, pushUrl = true) {
+  if (!screenName) return;
+  currentScreenName = screenName;
+  currentUserTweets = getUserTweetsFromCache(screenName);
+  currentLoadedCount = 0;
+  galleryRenderedFor = null;
+
+  if (pushUrl) {
+    try {
+      const params = new URLSearchParams();
+      params.set('user', screenName);
+      if (isGalleryMode) params.set('mode', 'gallery');
+      history.pushState({ user: screenName, mode: isGalleryMode ? 'gallery' : 'tweet' }, '', `?${params.toString()}`);
+    } catch (e) {}
+  }
+
+  renderHeader(screenName, currentUserTweets);
+
+  const feed = document.getElementById('feed');
+  feed.innerHTML = '';
+  if (currentUserTweets.length === 0) {
+    feed.innerHTML = `<div class="empty-state">没有找到 @${escHtml(screenName)} 的推文</div>`;
+  } else {
+    renderBatch();
+  }
+
+  buildSidebar(currentUserTweets);
+
+  if (isGalleryMode) {
+    buildSidebarUsers();
+    syncActiveSidebarUser(screenName, true);
+    renderGallery(currentUserTweets);
+    galleryRenderedFor = screenName;
+  }
+
+  window._tweets = currentUserTweets;
+  window._renderUntil = (idx) => {
+    while (currentLoadedCount <= idx && currentLoadedCount < currentUserTweets.length) {
+      renderBatch();
+    }
+  };
+
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+window.addEventListener('popstate', () => {
+  const u = getParam('user');
+  const m = getParam('mode') === 'gallery';
+  if (u && u !== currentScreenName) {
+    isGalleryMode = m;
+    switchUser(u, false);
+    setViewMode(m, false);
+  } else if (m !== isGalleryMode) {
+    setViewMode(m, false);
+  }
+});
 
 // ── Main ──────────────────────────────────────────────────
 
@@ -1432,65 +2327,28 @@ async function main() {
     return;
   }
 
+  isGalleryMode = getParam('mode') === 'gallery';
+
   try {
-    const all = await loadAllTweets();
+    allTweetsCache = await loadAllTweets();
     setLoading('过滤推文...');
 
-    const hasTco = t => /https:\/\/t\.co\/[A-Za-z0-9]+/.test(t.full_text || '');
-    const deduped = new Map();
-    all.filter(t => t.screen_name === screenName).forEach(t => {
-      if (!deduped.has(t.id)) {
-        deduped.set(t.id, t);
-      } else if (hasTco(t) && !hasTco(deduped.get(t.id))) {
-        deduped.set(t.id, t); // 替换为有短链的版本
-      }
-    });
-    const tweets = Array.from(deduped.values())
-      .sort((a, b) => parseDate(b.created_at) - parseDate(a.created_at));
-
-    renderHeader(screenName, tweets);
-
-    const feed = document.getElementById('feed');
-
-    if (tweets.length === 0) {
-      feed.innerHTML = `<div class="empty-state">没有找到 @${screenName} 的推文</div>`;
-      hideLoading();
-      return;
-    }
-
-    // 分批渲染
-    let loadedCount = 0;
-
-    function renderBatch() {
-      const batch = tweets.slice(loadedCount, loadedCount + BATCH_SIZE);
-      batch.forEach(tweet => feed.appendChild(createTweetEl(tweet)));
-      loadedCount += batch.length;
-    }
-
-    // 首批渲染
-    renderBatch();
-    buildSidebar(tweets);
+    switchUser(screenName, false);
+    setViewMode(isGalleryMode, false);
     hideLoading();
 
-    // 搜索跳转高亮：?highlight=YYYYMMDD
+    // 搜索跳转高亮：?highlight=YYYYMMDD（仅推文模式）
     const hlDate = getParam('highlight');
-    if (hlDate) highlightSidebarDate(hlDate);
+    if (hlDate && !isGalleryMode) highlightSidebarDate(hlDate);
 
-    // 滚动到底部时追加下一批
+    // 滚动到底部时追加下一批推文（推文模式）
     window.addEventListener('scroll', () => {
-      if (loadedCount >= tweets.length) return;
+      if (isGalleryMode) return;
+      if (currentLoadedCount >= currentUserTweets.length) return;
       if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 600) {
         renderBatch();
       }
     });
-
-    // 暴露给侧边栏跳转用
-    window._tweets = tweets;
-    window._renderUntil = (idx) => {
-      while (loadedCount <= idx && loadedCount < tweets.length) {
-        renderBatch();
-      }
-    };
 
   } catch (err) {
     console.error(err);
